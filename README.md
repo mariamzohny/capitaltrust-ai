@@ -15,7 +15,7 @@ An Agentic AI-powered financial intelligence platform combining **Multi-Agent Sy
   <h2>🌐 Explore Live Website</h2>
 
   <a href="https://capitaltrust-ai.vercel.app/">
-    🚀 Launch CapitalTrust AI
+      Launch CapitalTrust AI
   </a>
 
 </div>
