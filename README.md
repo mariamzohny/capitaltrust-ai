@@ -8,7 +8,12 @@ An Agentic AI-powered financial intelligence platform combining **Multi-Agent Sy
 
 **Tech Stack:** Python · FastAPI · Next.js · TypeScript · LangGraph · LangChain · Groq · ChromaDB · MCP · Langfuse
 
-[🌐 Explore Live Website](https://capitaltrust-ai.vercel.app/) 
+                                        
+<div>
+  [🌐 Explore Live Website](https://capitaltrust-ai.vercel.app/) 
+
+    
+</div>
 ---
 
 ## About CapitalTrust AI
