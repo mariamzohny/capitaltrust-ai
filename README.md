@@ -9,8 +9,10 @@ A full-stack Agentic AI platform combining **Multi-Agent Systems, Retrieval-Augm
 
 **Next.js • Python • FastAPI • LangGraph • LangChain • Groq • ChromaDB • MCP**
 
-[🌐 Live Website](/https://capitaltrust-ai.vercel.app/) 
+[Launch CapitalTrust AI](https://capitaltrust-ai.vercel.app/) 
+
 </div>
+
 
 ---
 
@@ -37,7 +39,7 @@ The platform also provides an interactive financial dashboard and a browser-base
 
 Explore the CapitalTrust AI web interface:
 
-### [Launch CapitalTrust AI](https://https://capitaltrust-ai.vercel.app/)
+### [Launch CapitalTrust AI](https://capitaltrust-ai.vercel.app/)
 
 The public website provides:
 
@@ -370,7 +372,7 @@ The frontend is designed for deployment on Vercel.
 
 ### Public Website
 
-[Visit CapitalTrust AI](https://https://capitaltrust-ai.vercel.app/)
+[Visit CapitalTrust AI](https://capitaltrust-ai.vercel.app/)
 
 The hosted interface can display historical market information and, when the interactive demo is deployed, allow visitors to explore simulated AI workflow decisions.
 
