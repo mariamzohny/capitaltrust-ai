@@ -1,390 +1,260 @@
- <div align="center">
+<div align="center">
 
 # CapitalTrust AI
-### Agentic Financial Intelligence Platform
 
-**Transforming Financial Data into Intelligent, Evidence-Grounded Insights**
+### An Agentic Financial Intelligence Platform
 
-A full-stack Agentic AI platform combining **Multi-Agent Systems, Retrieval-Augmented Generation (RAG), LangGraph, MCP, and Human-in-the-Loop workflows** to deliver structured and reviewable financial intelligence.
+**From historical market data to evidence-grounded, human-reviewed financial reports.**
 
-**Next.js • Python • FastAPI • LangGraph • LangChain • Groq • ChromaDB • MCP**
+**Next.js · TypeScript · Python · FastAPI · LangGraph · LangChain · RAG · MCP**
 
-[Launch CapitalTrust AI](https://capitaltrust-ai.vercel.app/) 
+[Explore Features](#features) · [System Architecture](#system-architecture) · [Getting Started](#getting-started) · [Deployment](#deployment)
 
 </div>
 
-
 ---
 
-## About the Project
+## Overview
 
-**CapitalTrust AI** is a full-stack financial intelligence platform developed to explore how autonomous AI agents can collaborate to analyze financial information, evaluate generated reports, and incorporate human oversight into decision-making workflows.
+**CapitalTrust AI** is a full-stack financial intelligence prototype that combines an interactive market dashboard with a **real Python multi-agent analysis engine**.
 
-Unlike traditional LLM applications that generate responses through a single model call, CapitalTrust AI uses an **Evaluator–Optimizer Multi-Agent Architecture**.
+Instead of trusting a single LLM response, the system uses an **Evaluator–Optimizer workflow**: an **Analyst Agent** builds a report from supplied evidence, a **Reviewer Agent** checks it, and unsuccessful drafts are returned for revision. Approved drafts can proceed to a **Human-in-the-Loop (HITL)** approval step before entering a final workflow state.
 
-The system includes two specialized agents:
+The project focuses on the Egyptian financial context, using **historical Egyptian Exchange (EGX) records**, **provided Central Bank of Egypt (CBE) reference material**, and an **MCP exchange-rate tool with explicitly mocked data**.
 
-- **Analyst Agent:** Retrieves financial evidence, processes market information, and generates structured financial reports.
-- **Reviewer Agent:** Evaluates generated reports, identifies weaknesses, and provides feedback for improvements.
+> **Project status:** The dashboard runs locally and can be deployed to Vercel as a historical-data demo. The full Analyst–Reviewer workflow has also been exercised locally through the FastAPI-connected website, reaching `PENDING_HUMAN_APPROVAL`. The Python backend must be hosted separately for live AI features on a public deployment.
 
-When a report requires revision, the system returns it to the Analyst Agent for refinement. Once it passes automated evaluation, it can proceed to a **Human-in-the-Loop approval stage**.
+## Features
 
-The platform also provides an interactive financial dashboard and a browser-based workflow demonstration.
-
-**Project Goal:** Build an AI-powered financial research workflow that prioritizes evidence, explainability, structured evaluation, and human control.
-
----
-
-## Live Website
-
-Explore the CapitalTrust AI web interface:
-
-### [Launch CapitalTrust AI](https://capitaltrust-ai.vercel.app/)
-
-The public website provides:
-
-- Interactive financial dashboards
-- Historical market analytics
-- Visual exploration of the AI architecture
-- Financial report interfaces
-- An interactive multi-agent demonstration when the demo update is deployed
-
-**Demo Disclosure:** The public interactive workflow uses predefined, simulated scenarios. Real AI execution is supported by the separately configured Python backend and has been tested locally.
-
----
-
-## Application Screenshots
-
-Explore the CapitalTrust AI user interface and its core capabilities.
-
-### 01 — Financial Intelligence Overview
-
-![CapitalTrust AI Overview](media/1.png)
-
-*The main intelligence dashboard presents financial KPIs, historical market trends, trading activity, and a visual overview of the AI-powered financial analysis pipeline.*
-
-### 02 — Market Intelligence Dashboard
-
-![Market Intelligence](media/2.png)
-
-*An interactive market analysis interface for exploring historical Egyptian Exchange data, comparing companies, reviewing price changes, and analyzing trading activity.*
-
-### 03 — AI Agent Studio
-
-![AI Agent Studio](media/3.png)
-
-*The multi-agent workspace visualizes how the Analyst Agent and Reviewer Agent collaborate to generate, evaluate, and refine financial reports.*
-
-### 04 — Financial Report Center
-
-![Financial Report Center](media/4.png)
-
-*A dedicated workspace for exploring structured financial reports, AI-generated insights, reviewer feedback, and available reporting outputs.*
-
-### 05 — Multi-Agent System Architecture
-
-![System Architecture](media/5.png)
-
-*A visual representation of the complete Agentic AI architecture, including retrieval, data processing, multi-agent orchestration, evaluation, and human approval.*
-
-### 06 — Interactive AI Workflow Demonstration
-
-![Interactive Workflow Demo](media/6.png)
-
-*An interactive educational simulation allowing visitors to explore the Analyst–Reviewer workflow, observe report revisions, and experiment with human approval decisions using simulated financial scenarios.*
-
----
-
-## Key Features
-
-| Feature | Description |
-|---|---|
-| **Financial Dashboard** | Interactive visualization of historical market data and financial KPIs |
-| **Market Intelligence** | Historical EGX analytics, company comparisons, and market insights |
-| **Multi-Agent System** | Specialized Analyst and Reviewer agents |
-| **Evaluator–Optimizer** | Automated feedback, rejection, revision, and evaluation |
-| **Retrieval-Augmented Generation** | Context retrieval from provided CBE policy material |
-| **MCP Integration** | Custom tool server for simulated exchange-rate retrieval |
-| **Human-in-the-Loop** | Approval and rejection workflow before publication |
-| **Persistent Workflow State** | SQLite checkpointing for workflow recovery |
-| **Structured Validation** | Pydantic models for agent verdicts and communication |
-| **Observability** | Langfuse retrieval tracing |
-| **Interactive Demo** | Browser-based simulation without requiring API credentials |
-| **Modern Web Interface** | Responsive Next.js dashboard |
-
----
+| Feature | Implementation |
+| --- | --- |
+| **Financial Dashboard** | Interactive market KPIs, historical performance charts and market summaries |
+| **Market Intelligence** | Browse eight EGX tickers over three sample trading dates, search securities and export CSV data |
+| **AI Agent Studio** | Trigger a real LangGraph run, inspect reviewer feedback and monitor workflow state when the backend is connected |
+| **Analyst Agent** | Synthesizes retrieved policy context, EGX statistics and tool responses into a structured report |
+| **Reviewer Agent** | Evaluates the draft using structured Pydantic output and requests revisions when needed |
+| **RAG Knowledge Base** | LangChain, Hugging Face embeddings and ChromaDB for retrieval over provided CBE material |
+| **MCP Integration** | Custom Python MCP server offering a mock USD/EGP exchange-rate tool |
+| **HITL & Persistence** | LangGraph `interrupt()` and SQLite checkpoints for thread-based approval and resumption |
+| **Observability** | Langfuse tracing for RAG retrieval operations |
+| **Secure API Boundary** | Next.js server-side proxy to an API-token-protected FastAPI service; secrets stay out of client code |
 
 ## System Architecture
 
-CapitalTrust AI follows a modular architecture integrating financial data processing, AI agents, evaluation, and human oversight.
-
 ```mermaid
 flowchart TD
-    A[User Request] --> B[Next.js Dashboard]
-    B --> C[FastAPI Backend]
-    C --> D[LangGraph Orchestrator]
-
-    D --> E[Analyst Agent]
-
-    F[CBE Documents] --> G[RAG Pipeline]
-    G --> H[ChromaDB]
-    H --> E
-
-    I[Historical EGX Data] --> J[Market Analyzer]
-    J --> E
-
-    K[MCP Exchange Rate Tool] --> E
-
-    E --> L[Financial Report Draft]
-    L --> M[Reviewer Agent]
-
-    M --> N{Approved?}
-
-    N -->|No| O[Feedback & Revision]
-    O --> E
-
-    N -->|Yes| P[Human Approval Gate]
-
-    P --> Q{Human Decision}
-
-    Q -->|Approve| R[Published Workflow State]
-    Q -->|Reject| S[Rejected Workflow State]
-
-    D <-->|Persistence| T[(SQLite)]
-    G -.-> U[Langfuse Tracing]
+    U[User / Browser] --> UI[Next.js Dashboard & Agent Studio]
+    UI -->|Historical sample| M[Market Data API]
+    UI -->|Protected workflow requests| P[Next.js API Proxy]
+    P -->|API token| API[Python FastAPI]
+    API --> LG[LangGraph Workflow]
+    LG --> A[Analyst Agent]
+    A --> RAG[RAG · CBE Reference Material]
+    RAG --> C[(ChromaDB)]
+    A --> EGX[EGX CSV Analytics]
+    A --> MCP[MCP Mock FX Tool]
+    A --> D[Financial Report Draft]
+    D --> R[Reviewer Agent]
+    R --> Q{Approved?}
+    Q -->|No · revision available| A
+    Q -->|No · limit reached| X[Rejected by Reviewer]
+    Q -->|Yes| H[Human Approval Gate]
+    H -->|Publish| PUB[Published Workflow State]
+    H -->|Reject| REJ[Rejected by Human]
+    LG <-->|Checkpoints| S[(SQLite)]
+    RAG -.->|Retrieval traces| L[Langfuse]
 ```
 
-The live Python execution and the public browser simulation are separate modes. The public demo does not imply that the hosted website is running the Python agents.
+**Review does not equal publication.** Automated approval only allows a draft to enter the human-approval stage. `PUBLISHED` is an internal workflow status, not automatic distribution to external clients.
 
----
+## Tech Stack
 
-## How It Works
+| Layer | Technologies |
+| --- | --- |
+| **Frontend** | Next.js 15, React 19, TypeScript, Recharts, Lucide Icons |
+| **Backend API** | Python 3.12, FastAPI, Uvicorn, Pydantic |
+| **AI Orchestration** | LangGraph, LangChain, Groq (`openai/gpt-oss-20b`) |
+| **Retrieval** | ChromaDB, Hugging Face Sentence Transformers, LangChain text splitters |
+| **Tools & Data** | Model Context Protocol (MCP), Pandas, historical EGX CSV |
+| **Tracing & State** | Langfuse, SQLite checkpointing |
+| **Web Deployment** | Vercel (Next.js frontend); separately hosted persistent Python service for AI |
 
-### Step 1 — Evidence Retrieval
-
-The system uses Retrieval-Augmented Generation to retrieve relevant information from the supplied Central Bank of Egypt reference documents.
-
-**Technologies:** LangChain, Hugging Face Embeddings, ChromaDB.
-
-### Step 2 — Financial Market Analysis
-
-Historical Egyptian Exchange data is processed to calculate financial metrics such as daily percentage changes, trading volumes, and relative market performance.
-
-**Technologies:** Python, Pandas.
-
-### Step 3 — MCP Tool Integration
-
-A custom Model Context Protocol tool provides exchange-rate context to the Analyst Agent.
-
-The current tool uses **mock exchange-rate values** for educational purposes.
-
-### Step 4 — Analyst Agent
-
-The Analyst Agent combines retrieved evidence, historical market analytics, and MCP tool information to generate a structured financial report.
-
-### Step 5 — Reviewer Agent
-
-The Reviewer Agent evaluates the generated report against predefined criteria, including:
-
-- Evidence grounding
-- Numerical consistency
-- Source attribution
-- Clear labeling of historical and mock data
-- Report completeness
-
-### Step 6 — Self-Correction
-
-When the Reviewer rejects a draft, the system sends feedback to the Analyst Agent.
-
-The Analyst revises the report, and the Reviewer evaluates it again.
-
-### Step 7 — Human Approval
-
-Approved reports enter a human review stage.
-
-The user can approve or reject the report before the workflow reaches its final state.
-
----
-
-## Technology Stack
-
-| Category | Technologies |
-|---|---|
-| Frontend | Next.js, React, TypeScript |
-| UI & Visualization | CSS, Recharts, Lucide Icons |
-| Backend | Python, FastAPI, Uvicorn |
-| AI Orchestration | LangGraph, LangChain |
-| LLM | Groq — GPT-OSS 20B |
-| RAG | Hugging Face Sentence Transformers |
-| Vector Database | ChromaDB |
-| Financial Analytics | Pandas |
-| Tool Integration | Model Context Protocol |
-| Structured Validation | Pydantic |
-| Observability | Langfuse |
-| Persistence | SQLite |
-| Web Deployment | Vercel |
-| Version Control | Git, GitHub |
-
----
-
-## Interactive Demo Experience
-
-CapitalTrust AI includes a browser-based demonstration designed to let visitors explore the multi-agent workflow without requiring a live AI backend.
-
-The demo uses simulated financial scenarios and predetermined responses.
-
-### Demo Workflow
-
-**1. Select a Financial Scenario**
-
-Choose an example market situation to explore.
-
-**2. Generate an Analyst Draft**
-
-View the initial financial analysis generated for the selected demonstration scenario.
-
-**3. Reviewer Evaluation**
-
-Observe how the Reviewer identifies issues and evaluates report quality.
-
-**4. Report Revision**
-
-Explore how feedback can lead to an improved report.
-
-**5. Human Approval**
-
-Approve or reject the demonstration report and observe the resulting workflow state.
-
-**6. Explore the Final Report**
-
-Inspect the final report and understand the decisions made throughout the process.
-
-> **Important:** The interactive demo is a simulation. It does not generate new model responses or consume live Groq API credits.
-
----
-
-## Real AI Workflow Validation
-
-Beyond the simulated public experience, the actual Python multi-agent pipeline has been tested locally.
-
-During one successful integrated execution:
-
-```text
-Analyst Agent: Report generated
-
-Reviewer Agent: Approved
-
-Analyst Iterations: 1
-
-Workflow Status: PENDING_HUMAN_APPROVAL
-```
-
-This demonstrates successful communication between the Next.js frontend, FastAPI backend, and LangGraph workflow.
-
-The system generated a structured financial report, received an automated reviewer verdict, and reached the human approval stage.
-
-A separate persistence test demonstrated interruption and resumption of a checkpointed workflow.
-
-**These observations are development test results, not guarantees that every LLM execution will produce the same outcome.**
-
----
-
-## Project Structure
+## Repository Structure
 
 ```text
 capitaltrust-ai/
-│
-├── web/
+├── web/                         # Next.js website (Vercel root directory)
 │   ├── app/
-│   ├── lib/
+│   │   ├── api/                 # Health, market and workflow proxy routes
+│   │   ├── globals.css
+│   │   ├── layout.tsx
+│   │   └── page.tsx
+│   ├── lib/                     # Market data, backend proxy and access checks
 │   ├── public/
-│   ├── package.json
-│   └── next.config.ts
-│
+│   ├── .env.example
+│   └── package.json
 ├── backend/
-│   ├── main.py
+│   ├── main.py                  # Protected FastAPI adapter
 │   ├── requirements.txt
 │   └── .env.example
-│
 ├── engine/
 │   └── deliverables/
-│       ├── data/
-│       ├── notebooks/
-│       ├── schemas/
-│       ├── src/
-│       │   ├── analyst_agent.py
-│       │   ├── reviewer_agent.py
-│       │   ├── workflow_graph.py
-│       │   ├── rag_pipeline.py
-│       │   ├── egx_analyzer.py
-│       │   ├── mcp_tools.py
-│       │   ├── mcp_egp_server.py
-│       │   └── state_schema.py
+│       ├── src/                  # Analyst, Reviewer, LangGraph, RAG and MCP
+│       ├── data/                 # Historical EGX CSV and provided CBE material
+│       ├── schemas/              # A2A message schema
 │       └── requirements.txt
-│
-├── media/
-│   ├── 1.png
-│   ├── 2.png
-│   ├── 3.png
-│   ├── 4.png
-│   ├── 5.png
-│   └── 6.png
-│
 ├── .gitignore
 └── README.md
 ```
 
 ## Getting Started
 
-### Run the Website Locally
+### Requirements
 
-```bash
-git clone https://github.com/mariamzohny/capitaltrust-ai.git
-cd capitaltrust-ai/web
+- **Node.js 20+** and npm for the website
+- **Python 3.12** for the AI backend
+- A **Groq API key** for real model execution
+- Optional **Langfuse credentials** for retrieval tracing
+
+### 1. Run the website
+
+From the repository root:
+
+```powershell
+cd web
 npm install
 npm run dev
 ```
 
-Open **http://localhost:3000** to explore the financial dashboard and interactive workflow demonstration.
+Open **http://localhost:3000**. The public-facing dashboard, historical market charts, ticker search and CSV export work **without connecting the Python backend**.
 
-### AI Backend
+> Run only one `npm run dev` instance per project directory. A second instance can conflict with the first over Next.js's `.next` files.
 
-The repository also includes the original Python-based AI engine, built with FastAPI, LangGraph, RAG, and MCP.
+### 2. Configure the Python backend
 
-The real multi-agent workflow was successfully tested locally. The public Vercel experience uses simulated financial scenarios and does not require API keys.
+Open another terminal **at the repository root**:
 
-**Security:** Never commit API keys, credentials, or local environment files to GitHub.
----
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r backend\requirements.txt
+```
+
+Create `backend/.env` from `backend/.env.example`, and populate it with your **own private values**:
+
+```dotenv
+CAPITALTRUST_API_TOKEN=replace-with-a-long-random-private-token
+GROQ_API_KEY=your-groq-api-key
+LANGFUSE_PUBLIC_KEY=your-langfuse-public-key
+LANGFUSE_SECRET_KEY=your-langfuse-secret-key
+LANGFUSE_BASE_URL=https://cloud.langfuse.com
+CAPITALTRUST_DB_PATH=./capitaltrust.sqlite
+```
+
+Run the API:
+
+```powershell
+.\.venv\Scripts\python.exe -m uvicorn backend.main:app --host 127.0.0.1 --port 8001
+```
+
+Verify that **http://127.0.0.1:8001/health** returns a response with `"status": "up"`.
+
+### 3. Connect the website to the AI engine
+
+Create `web/.env.local`:
+
+```dotenv
+BACKEND_URL=http://127.0.0.1:8001
+BACKEND_API_TOKEN=the-same-private-token-as-CAPITALTRUST_API_TOKEN
+STUDIO_ACCESS_CODE=choose-a-separate-private-code-at-least-12-characters
+```
+
+Restart the website's **existing** development process, refresh the browser and open **AI Agent Studio**. Enter your Studio access code and choose **Run real analysis**.
+
+Possible results include `REJECTED_BY_REVIEWER` and `PENDING_HUMAN_APPROVAL`. If the reviewer approves a draft, a human can resume the pending workflow with a publish or reject decision.
+
+**Security:** Never commit `.env`, `.env.local`, API keys, virtual environments, SQLite databases or local ChromaDB files. The Studio code is a **prototype access gate**, not production authentication or role-based authorization.
+
+## API Overview
+
+| Endpoint | Purpose |
+| --- | --- |
+| `GET /api/health` | Website status and whether a backend URL is configured |
+| `GET /api/market` | Historical EGX market sample used by the dashboard |
+| `POST /api/workflow/start` | Start a protected AI workflow run |
+| `GET /api/workflow/status?thread_id=...` | Retrieve saved workflow status |
+| `POST /api/workflow/decision` | Submit a human workflow decision |
+| `GET /health` *(Python API)* | Check that the FastAPI process is running |
+
+> `backendConfigured: true` means the site has an API URL configured. It does **not** by itself prove the backend is reachable or that an AI run succeeded.
+
+## Local Validation
+
+The project has demonstrated the following during development:
+
+- The website rendered its dashboard and historical EGX charts locally.
+- Node.js successfully reached the Python API's `/health` endpoint.
+- The connected Agent Studio generated a real financial report and received an **approved Reviewer verdict**.
+- The LangGraph workflow reached **`PENDING_HUMAN_APPROVAL`**, showing that automated review handed the report to the human gate.
+- A separate HITL test demonstrated SQLite-backed interruption and resume across Python executions.
+
+These are **observed development results**, not claims that every run will succeed or that every publication path has been fully validated end to end. External model quotas and reviewer decisions can change the outcome.
+
+## Data Integrity & Responsible Use
+
+- **EGX data:** A limited historical sample covering **March 5–7, 2024**, with eight tickers per trading date. It is **not live market data**.
+- **USD/EGP:** The example **47.85 EGP/USD** is a **mock MCP tool response**, not a real-time or official exchange rate.
+- **CBE references:** Policy text is provided with the educational project; generated regulatory interpretations or cited circulars must be independently verified against official material.
+- **Financial reports:** LLM output can contain unsupported claims even after automated review. **Human verification remains necessary**.
+- **No investment advice:** This repository is a software engineering demonstration and is not a trading service or financial advisory product.
 
 ## Deployment
 
-The frontend is designed for deployment on Vercel.
+### Deploy the website to Vercel
 
-**Deployment Configuration**
+1. Push this repository to GitHub.
+2. Import the repository at [vercel.com/new](https://vercel.com/new).
+3. Select **Next.js** as the framework and set **Root Directory** to **`web`**.
+4. Use the default build settings (`npm run build`).
+5. For a **public historical-data demo**, leave the private AI backend environment variables unset.
+6. Deploy. The dashboard can be viewed publicly, while live AI controls remain disabled.
 
-| Setting | Value |
-|---|---|
-| Framework Preset | Next.js |
-| Root Directory | `web` |
-| Build Command | `npm run build` |
-| Output Directory | Default |
-| Hosting | Vercel |
+### Enable real AI on a deployed website
 
-### Public Website
+The Python service needs **separate hosting with HTTPS, sufficient memory/runtime, and durable checkpoint/vector storage**. After deploying it securely, configure the following **server-side** environment variables in Vercel:
 
-[Visit CapitalTrust AI](https://capitaltrust-ai.vercel.app/)
+```dotenv
+BACKEND_URL=https://your-secure-python-api.example.com
+BACKEND_API_TOKEN=your-private-server-to-server-token
+STUDIO_ACCESS_CODE=your-private-studio-access-code
+```
 
-The hosted interface can display historical market information and, when the interactive demo is deployed, allow visitors to explore simulated AI workflow decisions.
+Redeploy after changing environment variables. **Do not point a public Vercel deployment at `localhost`**, expose Groq keys to browser code, or enable unrestricted public agent execution. Authentication, rate limiting, resource limits and secure human approvals require further hardening before production use.
 
-The real Python backend is not automatically deployed with the Next.js frontend and requires a separate secure hosting configuration.
+## Roadmap
+
+- [x] Historical market dashboard and CSV export
+- [x] Analyst–Reviewer LangGraph workflow
+- [x] RAG retrieval and MCP tool integration
+- [x] Local website ↔ Python API integration
+- [x] Human-approval interrupt and persistence demonstration
+- [ ] Publicly hosted, persistent Python AI backend
+- [ ] End-to-end automated tests for all approval outcomes
+- [ ] Source-level regulatory citation verification
+- [ ] Authenticated users and role-based approval controls
+- [ ] Dashboard screenshots and recorded demo after deployment
+
+## Author
+
+**Mariam Mohamed**  
+AI & Machine Learning Developer  
+*Agentic AI · Multi-Agent Systems · RAG · LLM Applications · Intelligent Automation*
+
+Developed as a portfolio project based on the **Sprints Advanced AI & Machine Learning Track**, combining an existing agentic financial analysis engine with a modern web experience.
 
 ---
 
-## Data Transparency
+<div align="center">
 
-CapitalTrust AI is an educational research prototype.
+**CapitalTrust AI — Financial intelligence with evidence, evaluation, and human oversight.**
 
-The project distinguishes between:
-
-- **Historical Market Data:** A limited EGX sample from March 2024.
-- **Mock Exchange Rates:** Simulated currency values provided by
+</div>
