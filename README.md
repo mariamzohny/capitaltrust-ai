@@ -103,35 +103,89 @@ The walkthrough will showcase:
 
 ## System Architecture
 
+CapitalTrust AI follows a modular, multi-agent architecture that integrates financial data processing, retrieval-augmented generation, automated evaluation, and human oversight.
+
 ```mermaid
 flowchart TD
-    A[User Request] --> B[Next.js Dashboard]
-    B --> C[FastAPI Backend]
-    C --> D[LangGraph Orchestrator]
+    USER["User / Financial Analysis Request"]
+    WEB["Next.js Financial Dashboard"]
 
-    D --> E[Analyst Agent]
+    USER --> WEB
+    WEB --> MODE{"Execution Mode"}
 
-    F[CBE Reference Documents] --> G[RAG + ChromaDB]
-    G --> E
+    subgraph PUBLIC["Public Interactive Demo"]
+        DEMO["Synthetic Financial Scenarios"]
+        SIM["Simulated Analyst & Reviewer"]
+        DEMO_HITL["Interactive Human Approval"]
+        DEMO --> SIM --> DEMO_HITL
+    end
 
-    H[Historical EGX Data] --> I[Market Analyzer]
-    I --> E
+    MODE -->|"Public Demo"| DEMO
 
-    J[MCP Exchange Rate Tool] --> E
+    subgraph ENGINE["Real Agentic AI Engine"]
+        API["FastAPI Backend"]
+        GRAPH["LangGraph Orchestrator"]
+        ANALYST["Analyst Agent"]
+        REVIEWER["Reviewer Agent"]
+        DECISION{"Review Approved?"}
+        REVISION["Feedback & Revision"]
+        HUMAN["Human-in-the-Loop Gate"]
+        FINAL{"Human Decision"}
+        APPROVED["Approved Final State"]
+        REJECTED["Rejected Final State"]
 
-    E --> K[Financial Report]
-    K --> L[Reviewer Agent]
+        API --> GRAPH --> ANALYST
+        ANALYST --> REVIEWER
+        REVIEWER --> DECISION
+        DECISION -->|"No"| REVISION
+        REVISION --> ANALYST
+        DECISION -->|"Yes"| HUMAN
+        HUMAN --> FINAL
+        FINAL -->|"Approve"| APPROVED
+        FINAL -->|"Reject"| REJECTED
+    end
 
-    L --> M{Report Approved?}
+    MODE -->|"Local AI Execution"| API
 
-    M -->|No| N[Feedback and Revision]
-    N --> E
+    subgraph DATA["Financial Intelligence Layer"]
+        CBE["CBE Reference Documents"]
+        RAG["RAG + ChromaDB"]
+        EGX["Historical EGX Dataset"]
+        PANDAS["Pandas Market Analytics"]
+        MCP["MCP Exchange Rate Tool - Mock"]
+        
+        CBE --> RAG
+        EGX --> PANDAS
+    end
 
-    M -->|Yes| O[Human Approval Gate]
+    RAG --> ANALYST
+    PANDAS --> ANALYST
+    MCP --> ANALYST
 
-    O --> P{Human Decision}
-    P -->|Approve| Q[Approved Workflow State]
-    P -->|Reject| R[Rejected Workflow State]
+    SQLITE[("SQLite Checkpointing")]
+    LANGFUSE["Langfuse Observability"]
+
+    GRAPH -.-> SQLITE
+    RAG -.-> LANGFUSE
+
+    style PUBLIC fill:#e8f5e9,stroke:#43a047,color:#1b5e20
+    style ENGINE fill:#e3f2fd,stroke:#1976d2,color:#0d47a1
+    style DATA fill:#fff8e1,stroke:#f9a825,color:#5d4037
+```
+
+### Architecture Highlights
+
+- **Multi-Agent Collaboration:** Analyst and Reviewer agents perform distinct responsibilities.
+- **Evaluator–Optimizer Loop:** Reports can be rejected, revised, and evaluated again.
+- **Evidence-Grounded Generation:** RAG and financial analytics provide supporting context.
+- **MCP Integration:** External tool communication supplies simulated currency information.
+- **Human Oversight:** Reports require human authorization before reaching the approved publication state.
+- **State Persistence:** SQLite checkpointing supports workflow continuity.
+- **AI Observability:** Langfuse traces retrieval operations.
+- **Public Demo Mode:** Visitors explore a simulated workflow without accessing private API credentials.
+
+> **Deployment Note:** The public Vercel demo uses predefined synthetic scenarios. Real AI execution is implemented separately through the Python backend and has been tested locally.
+
 ```
 
 The real AI workflow runs through the Python backend. The public interactive demonstration uses predefined simulated scenarios and does not make live LLM calls.
@@ -329,7 +383,7 @@ Developed while applying concepts from the **Sprints Advanced AI & Machine Learn
 
 ## Developer
 
-**Mariam Mohamed**
+**Mariam Zohny**
 
 AI & Machine Learning Developer
 
