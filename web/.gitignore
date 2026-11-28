@@ -1,0 +1,45 @@
+
+@'
+# Secrets
+.env
+.env.*
+**/.env
+**/.env.*
+!**/.env.example
+
+# Python
+.venv/
+**/.venv/
+venv/
+**/__pycache__/
+*.pyc
+.pytest_cache/
+
+# Next.js
+**/node_modules/
+**/.next/
+**/.vercel/
+*.tsbuildinfo
+
+# Databases and caches
+*.sqlite
+*.sqlite3
+*.db
+**/chroma_db/
+**/chroma_store/
+**/.ipynb_checkpoints/
+
+# Screenshots and videos - add later
+docs/
+**/screenshots/
+*.mp4
+*.gif
+
+# Archives
+*.zip
+*.7z
+
+# System files
+.DS_Store
+Thumbs.db
+'@ | Set-Content -Encoding utf8 ".gitignore"

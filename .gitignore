@@ -1,0 +1,15 @@
+**/.env
+**/.env.*
+!**/.env.example
+**/__pycache__/
+**/*.pyc
+**/.venv/
+**/node_modules/
+**/.next/
+**/.vercel/
+**/.ipynb_checkpoints/
+*.sqlite
+*.sqlite3
+*.db
+**/chroma_db/
+**/chroma_store/
